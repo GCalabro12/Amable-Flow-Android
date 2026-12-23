@@ -219,7 +219,17 @@ public class AlarmaActivity extends Activity {
         PendingIntent ver = PendingIntent.getActivity(this, 1, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         try { am.setAlarmClock(new AlarmManager.AlarmClockInfo(cuando, ver), pi); }
         catch (SecurityException e) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cuando, pi); }
-        Toast.makeText(this, "Te lo vuelvo a recordar en " + (m < 60 ? m + " minutos" : m == 60 ? "1 hora" : (m / 60) + " horas"), Toast.LENGTH_SHORT).show();
+        boolean english = "en".equals(Alarmas.prefs(this).getString("flowLanguage", "es"));
+        String delay;
+        if (english) {
+            delay = m < 60 ? m + (m == 1 ? " minute" : " minutes")
+                    : (m / 60) + (m < 120 ? " hour" : " hours");
+        } else {
+            delay = m < 60 ? m + (m == 1 ? " minuto" : " minutos")
+                    : (m / 60) + (m < 120 ? " hora" : " horas");
+        }
+        Toast.makeText(this, (english ? "I’ll remind you again in " : "Te lo vuelvo a recordar en ")
+                + delay, Toast.LENGTH_SHORT).show();
         parar(false);
     }
 
