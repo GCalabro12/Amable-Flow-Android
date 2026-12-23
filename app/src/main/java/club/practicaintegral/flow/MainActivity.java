@@ -228,6 +228,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void googleLogin() { runOnUiThread(MainActivity.this::entrarConGoogle); }
         @JavascriptInterface
+        public void setFlowLanguage(String language) {
+            Alarmas.prefs(MainActivity.this).edit()
+                    .putString("flowLanguage", "en".equals(language) ? "en" : "es").apply();
+        }
+        @JavascriptInterface
         public String version() { return BuildConfig.VERSION_NAME; }
         /** Desde la 1.2 la app deja libre la barra de arriba: la web ya no tiene que dejar hueco */
         @JavascriptInterface
