@@ -43,7 +43,7 @@ import java.util.Locale;
  * alarmas de verdad para las acciones comprometidas (suenan aunque la app esté cerrada) y la voz.
  */
 public class MainActivity extends Activity {
-    static final String WEB = "https://gcalabro12.github.io/Flow/";
+    static final String WEB = "https://gcalabro12.github.io/Amable-Flow/";
     WebView web;
     TextToSpeech tts;
 
