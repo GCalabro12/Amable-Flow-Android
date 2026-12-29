@@ -105,8 +105,9 @@ public class AlarmaActivity extends Activity {
     public void onBackPressed() { parar(false); }
 
     void pintar() {
+        boolean english = Alarmas.enIngles(this);
         String titulo = getIntent().getStringExtra("titulo");
-        if (titulo == null || titulo.isEmpty()) titulo = "Es la hora de tu acción";
+        if (titulo == null || titulo.isEmpty()) titulo = english ? "It’s time for your action" : "Es la hora de tu acción";
         int crema = Color.parseColor("#FFF4E6"), oro = Color.parseColor("#F6C978");
 
         LinearLayout col = new LinearLayout(this);
@@ -122,7 +123,7 @@ public class AlarmaActivity extends Activity {
         marca.addView(logo, llogo);
         marca.addView(texto("Amable Flow", 22, Color.WHITE, true));
         col.addView(marca);
-        TextView rec = texto("TU ACCIÓN COMPROMETIDA", 14, oro, true);
+        TextView rec = texto(english ? "YOUR COMMITTED ACTION" : "TU ACCIÓN COMPROMETIDA", 14, oro, true);
         rec.setLetterSpacing(0.14f); rec.setPadding(0, dp(4), 0, dp(18)); col.addView(rec);
 
         // La chica meditando con su pluma, en un círculo con halo; respira despacio y una pluma flota a su lado
@@ -163,17 +164,17 @@ public class AlarmaActivity extends Activity {
         // La hora y la acción
         Calendar ca = Calendar.getInstance();
         int hh = ca.get(Calendar.HOUR_OF_DAY), mi = ca.get(Calendar.MINUTE);
-        TextView son = texto((hh % 12 == 1 ? "Es la " : "Son las ") + hh + ":" + (mi < 10 ? "0" : "") + mi, 18, crema, false);
+        TextView son = texto((english ? "It’s " : (hh % 12 == 1 ? "Es la " : "Son las ")) + hh + ":" + (mi < 10 ? "0" : "") + mi, 18, crema, false);
         son.setPadding(0, dp(10), 0, dp(4)); col.addView(son);
         TextView t = texto(titulo, 27, Color.WHITE, true);
         t.setPadding(0, dp(4), 0, dp(26)); t.setLineSpacing(0, 1.08f); col.addView(t);
 
         // Enterado (para la alarma) · Posponer (se despliega) · Abrir Amable Flow
-        Button ent = boton("Enterado", Color.WHITE, Color.parseColor("#3E2C20"), 0);
+        Button ent = boton(english ? "Got it" : "Enterado", Color.WHITE, Color.parseColor("#3E2C20"), 0);
         ent.setOnClickListener(v -> parar(false));
         col.addView(ent);
 
-        Button pos = boton("Posponer", Color.parseColor("#C07A4E"), Color.WHITE, 0);
+        Button pos = boton(english ? "Snooze" : "Posponer", Color.parseColor("#C07A4E"), Color.WHITE, 0);
         GridLayout rej = new GridLayout(this);
         rej.setColumnCount(3); rej.setVisibility(View.GONE);
         for (int m : MINUTOS) {
@@ -191,7 +192,7 @@ public class AlarmaActivity extends Activity {
         col.addView(pos);
         col.addView(rej, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        Button abrir = boton("Abrir Amable Flow", Color.argb(28, 255, 255, 255), Color.WHITE, Color.argb(110, 255, 255, 255));
+        Button abrir = boton(english ? "Open Amable Flow" : "Abrir Amable Flow", Color.argb(28, 255, 255, 255), Color.WHITE, Color.argb(110, 255, 255, 255));
         abrir.setOnClickListener(v -> parar(true));
         col.addView(abrir);
 
@@ -219,7 +220,7 @@ public class AlarmaActivity extends Activity {
         PendingIntent ver = PendingIntent.getActivity(this, 1, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         try { am.setAlarmClock(new AlarmManager.AlarmClockInfo(cuando, ver), pi); }
         catch (SecurityException e) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cuando, pi); }
-        boolean english = "en".equals(Alarmas.prefs(this).getString("flowLanguage", "es"));
+        boolean english = Alarmas.enIngles(this);
         String delay;
         if (english) {
             delay = m < 60 ? m + (m == 1 ? " minute" : " minutes")
