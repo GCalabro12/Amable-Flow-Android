@@ -16,6 +16,10 @@ import java.util.Iterator;
  * así suenan aunque Amable Flow esté cerrada o el móvil bloqueado.
  */
 public class Alarmas {
+    static boolean enIngles(Context c) {
+        return "en".equals(prefs(c).getString("flowLanguage", "es"));
+    }
+
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("alarmas", Context.MODE_PRIVATE); }
 
     static JSONObject todas(Context c) {

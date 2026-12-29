@@ -25,11 +25,12 @@ public class AlarmaReceiver extends BroadcastReceiver {
         }
         if (!"SONAR".equals(accion)) return;
         String id = i.getStringExtra("id"), titulo = i.getStringExtra("titulo");
-        if (titulo == null) titulo = "Tu acción comprometida";
+        boolean english = Alarmas.enIngles(c);
+        if (titulo == null || titulo.isEmpty()) titulo = english ? "Your committed action" : "Tu acción comprometida";
 
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         Uri tono = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
-        NotificationChannel canal = new NotificationChannel(CANAL, "Alarmas de tus acciones", NotificationManager.IMPORTANCE_HIGH);
+        NotificationChannel canal = new NotificationChannel(CANAL, english ? "Action alarms" : "Alarmas de tus acciones", NotificationManager.IMPORTANCE_HIGH);
         canal.setSound(tono, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
         canal.enableVibration(true);
         nm.createNotificationChannel(canal);
@@ -39,7 +40,7 @@ public class AlarmaReceiver extends BroadcastReceiver {
         PendingIntent pantalla = PendingIntent.getActivity(c, 7, abrir, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(c, CANAL)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle("Amable Flow · tu acción comprometida")
+                .setContentTitle(english ? "Amable Flow · your committed action" : "Amable Flow · tu acción comprometida")
                 .setContentText(titulo)
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setFullScreenIntent(pantalla, true)
